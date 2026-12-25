@@ -20,13 +20,6 @@ export default defineType({
       validation: (Rule) => Rule.required(),
     }),
     defineField({
-      name: 'hoverText',
-      group: 'text',
-      title: 'Hover Text',
-      type: 'string',
-      description: 'Text revealed on hover behind the headline',
-    }),
-    defineField({
       name: 'tagline',
       group: 'text',
       title: 'Tagline',
