@@ -36,9 +36,19 @@ export default defineType({
         }),
         defineField({
           name: 'backgroundImage',
-          title: 'Background Image',
+          title: 'Founders Photo',
           type: 'image',
+          description:
+            'A wide photo shown above the heading on phones and behind it on desktop. Use the hotspot to keep faces in frame. Leave empty to use the default founders photo.',
           options: { hotspot: true },
+          fields: [
+            defineField({
+              name: 'alt',
+              title: 'Alt Text',
+              type: 'string',
+              description: 'Describe the photo for screen readers, e.g. who is in it.',
+            }),
+          ],
         }),
       ],
       validation: (Rule) => Rule.required(),
