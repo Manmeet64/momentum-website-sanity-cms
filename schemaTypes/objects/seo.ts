@@ -5,15 +5,14 @@ export default defineType({
   title: 'Google and sharing',
   type: 'object',
   description:
-    'How this page appears in Google results and when its link is shared on WhatsApp or Instagram. Leave empty to use the default text.',
+    'How this page appears in Google results and when its link is shared on WhatsApp or Instagram. Leave empty to use the default text. The page’s title is in Navigation, under Browser tabs.',
   fields: [
     defineField({
       name: 'title',
       title: 'Title',
       type: 'string',
-      description:
-        'The blue line in Google. "| Momentum Health Club" is added for you, except on the Home page.',
-      validation: (Rule) => Rule.max(60).warning('Google usually cuts titles longer than about 60 characters.'),
+      deprecated: {reason: 'Moved to Navigation, under Browser tabs.'},
+      hidden: true,
     }),
     defineField({
       name: 'description',

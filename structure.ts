@@ -11,6 +11,7 @@ export const singletonTypes = [
   'collabPage',
   'vaultPage',
   'siteSettings',
+  'navigation',
   'sessionSection',
   'faqSection',
 ]
@@ -72,5 +73,6 @@ export const structure: StructureToolOptions['structure'] = (S) =>
         single(S, 'Join banner', 'ctaSection'),
       ]),
       S.divider(),
+      single(S, 'Navigation', 'navigation'),
       single(S, 'Site settings', 'siteSettings'),
     ])

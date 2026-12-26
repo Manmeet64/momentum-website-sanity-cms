@@ -6,7 +6,7 @@ export default defineType({
   title: 'Site Settings',
   type: 'document',
   description:
-    'Site-wide contact details and navigation: WhatsApp, Instagram, email and menu links.',
+    'Site-wide contact details: WhatsApp, Instagram and email. Menu links are in Navigation.',
   fields: [
     linkField({
       name: 'whatsappLink',
@@ -38,6 +38,8 @@ export default defineType({
       name: 'navLinks',
       title: 'Nav Links',
       type: 'array',
+      deprecated: {reason: 'Moved to Navigation.'},
+      hidden: true,
       of: [
         {
           type: 'object',
@@ -50,7 +52,6 @@ export default defineType({
           },
         },
       ],
-      validation: (Rule) => Rule.required(),
     }),
   ],
   preview: {
