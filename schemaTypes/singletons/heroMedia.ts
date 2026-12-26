@@ -25,8 +25,23 @@ export default defineType({
       title: 'Poster Image',
       type: 'image',
       options: { hotspot: true },
-      description: 'Static fallback / loading thumbnail',
+      description:
+        'Shows while the video loads. Use the first frame of the video, so one turns into the other.',
       validation: (Rule) => Rule.required(),
+    }),
+    defineField({
+      name: 'mobileVideo',
+      title: 'Video for phones',
+      type: 'file',
+      options: { accept: 'video/mp4' },
+      description: 'Optional. An upright (9:16) cut. Without it, phones show the middle of the main video.',
+    }),
+    defineField({
+      name: 'mobilePosterImage',
+      title: 'Poster Image for phones',
+      type: 'image',
+      options: { hotspot: true },
+      description: 'Optional. The first frame of the phone video.',
     }),
   ],
   preview: {

@@ -71,6 +71,14 @@ export default defineType({
         ).warning(),
     }),
     defineField({
+      name: 'showOnHome',
+      title: 'Show on Home page',
+      type: 'boolean',
+      initialValue: false,
+      description:
+        'The Home gallery holds 12 events. These come first, newest first; any space left goes to the latest other events.',
+    }),
+    defineField({
       name: 'photos',
       title: 'Photos',
       type: 'array',
