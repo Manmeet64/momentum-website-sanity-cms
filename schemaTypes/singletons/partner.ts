@@ -1,4 +1,5 @@
 import { defineField, defineType } from 'sanity'
+import {linkField} from '../lib/linkField'
 
 export default defineType({
   name: 'partner',
@@ -27,11 +28,7 @@ export default defineType({
       options: { hotspot: true },
       description: 'Optional dark variant for theme inversion',
     }),
-    defineField({
-      name: 'website',
-      title: 'Website',
-      type: 'url',
-    }),
+    linkField({ name: 'website', title: 'Website', webOnly: true }),
     defineField({
       name: 'order',
       title: 'Order',

@@ -9,6 +9,7 @@ export const singletonTypes = [
   'aboutPage',
   'ctaSection',
   'collabPage',
+  'vaultPage',
   'siteSettings',
   'sessionSection',
   'faqSection',
@@ -53,6 +54,10 @@ export const structure: StructureToolOptions['structure'] = (S) =>
       folder(S, 'About page', [
         single(S, 'About page content', 'aboutPage'),
         single(S, 'FAQ', 'faqSection', 'aboutFaq'),
+      ]),
+      folder(S, 'Vault page', [
+        single(S, 'Vault page content', 'vaultPage'),
+        list(S, '→ Events (shared)', 'vaultEvent'),
       ]),
       folder(S, 'Collab page', [
         single(S, 'Collab page content', 'collabPage'),

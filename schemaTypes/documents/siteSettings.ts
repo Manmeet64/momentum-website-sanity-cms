@@ -1,4 +1,5 @@
 import { defineField, defineType } from 'sanity'
+import {linkField} from '../lib/linkField'
 
 export default defineType({
   name: 'siteSettings',
@@ -7,17 +8,25 @@ export default defineType({
   description:
     'Site-wide contact details and navigation: WhatsApp, Instagram, email and menu links.',
   fields: [
-    defineField({
+    linkField({
       name: 'whatsappLink',
       title: 'WhatsApp Link',
-      type: 'url',
-      validation: (Rule) => Rule.required(),
+      description: 'The group invite. Every "join" button opens it.',
+      required: true,
+      webOnly: true,
     }),
     defineField({
+      name: 'joinText',
+      title: 'Join button text',
+      type: 'string',
+      description: 'On every button that opens the WhatsApp group. Leave empty for "Join on WhatsApp".',
+      validation: (Rule) => Rule.max(30),
+    }),
+    linkField({
       name: 'instagramUrl',
       title: 'Instagram URL',
-      type: 'url',
-      validation: (Rule) => Rule.required(),
+      required: true,
+      webOnly: true,
     }),
     defineField({
       name: 'email',
@@ -34,7 +43,7 @@ export default defineType({
           type: 'object',
           fields: [
             defineField({ name: 'label', title: 'Label', type: 'string', validation: (Rule) => Rule.required() }),
-            defineField({ name: 'url', title: 'URL', type: 'string', validation: (Rule) => Rule.required() }),
+            linkField({ name: 'url', title: 'Link', required: true }),
           ],
           preview: {
             select: { title: 'label', subtitle: 'url' },

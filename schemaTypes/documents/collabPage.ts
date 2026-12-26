@@ -14,6 +14,7 @@ export default defineType({
     {name: 'audience', title: 'Our numbers'},
     {name: 'formats', title: 'What brands bring'},
     {name: 'pitch', title: 'Pitch'},
+    {name: 'seo', title: 'Google'},
   ],
   fields: [
     defineField({
@@ -24,6 +25,14 @@ export default defineType({
       rows: 3,
       description: 'Under the big "momentum × your brand".',
       validation: (Rule) => Rule.max(300),
+    }),
+    defineField({
+      name: 'pitchButton',
+      title: 'Button text',
+      group: 'intro',
+      type: 'string',
+      description: 'Scrolls down to the pitch form. Leave empty for "Pitch us".',
+      validation: (Rule) => Rule.max(30),
     }),
     heading('partnersHeading', 'Partner wall heading', 'intro'),
     heading('audienceHeading', 'Heading', 'audience'),
@@ -149,6 +158,7 @@ export default defineType({
       description: 'How each reads after "to", in lower case, e.g. a special run.',
       validation: (Rule) => Rule.max(6),
     }),
+    defineField({name: 'seo', title: 'Google and sharing', group: 'seo', type: 'seo'}),
   ],
   preview: {
     prepare() {

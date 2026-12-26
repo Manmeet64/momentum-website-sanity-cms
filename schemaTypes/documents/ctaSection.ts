@@ -1,4 +1,5 @@
 import { defineField, defineType } from 'sanity'
+import {linkField} from '../lib/linkField'
 
 export default defineType({
   name: 'ctaSection',
@@ -33,12 +34,11 @@ export default defineType({
       description: 'Button label when Event Mode is on (e.g., "Sign up")',
       validation: (Rule) => Rule.required(),
     }),
-    defineField({
+    linkField({
       name: 'eventCtaLink',
       title: 'Event CTA Link',
-      type: 'url',
-      description: 'Signup form URL used when Event Mode is on',
-      validation: (Rule) => Rule.required(),
+      description: 'Signup form used when Event Mode is on.',
+      required: true,
     }),
   ],
   preview: {

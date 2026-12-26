@@ -13,6 +13,7 @@ export default defineType({
     {name: 'montage', title: 'Video'},
     {name: 'sports', title: 'Sports'},
     {name: 'founders', title: 'Founders'},
+    {name: 'seo', title: 'Google'},
   ],
   fields: [
     defineField({
@@ -146,6 +147,14 @@ export default defineType({
       ],
     }),
     defineField({
+      name: 'foundersHeading',
+      group: 'founders',
+      title: 'Founders heading',
+      type: 'string',
+      description: 'Shown very large above the cards. Leave empty for "We started it."',
+      validation: (Rule) => Rule.max(40),
+    }),
+    defineField({
       name: 'founders',
       group: 'founders',
       title: 'Founders',
@@ -219,6 +228,7 @@ export default defineType({
       ],
       validation: (Rule) => Rule.required().min(1).max(5),
     }),
+    defineField({name: 'seo', title: 'Google and sharing', group: 'seo', type: 'seo'}),
   ],
   preview: {
     prepare() {

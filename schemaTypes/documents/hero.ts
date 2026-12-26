@@ -1,4 +1,5 @@
 import { defineField, defineType } from 'sanity'
+import {linkField} from '../lib/linkField'
 
 export default defineType({
   name: 'hero',
@@ -10,6 +11,7 @@ export default defineType({
     {name: 'text', title: 'Text'},
     {name: 'button', title: 'Button'},
     {name: 'media', title: 'Background'},
+    {name: 'seo', title: 'Google'},
   ],
   fields: [
     defineField({
@@ -33,12 +35,25 @@ export default defineType({
       type: 'string',
       validation: (Rule) => Rule.required(),
     }),
-    defineField({
+    linkField({
       name: 'ctaLink',
       group: 'button',
       title: 'CTA Link',
-      type: 'url',
-      validation: (Rule) => Rule.required(),
+      description: 'Leave empty to open the WhatsApp group from Site settings.',
+    }),
+    defineField({
+      name: 'moreText',
+      group: 'button',
+      title: 'Second button: text',
+      type: 'string',
+      description: 'Leave empty for "See what we do".',
+      validation: (Rule) => Rule.max(30),
+    }),
+    linkField({
+      name: 'moreLink',
+      group: 'button',
+      title: 'Second button: link',
+      description: 'Leave empty to scroll to the photos on the Home page (#vault).',
     }),
     defineField({
       name: 'backgroundMedia',
@@ -55,6 +70,7 @@ export default defineType({
       type: 'url',
       description: 'Or paste a direct video URL here (overrides reference)',
     }),
+    defineField({name: 'seo', title: 'Google and sharing', group: 'seo', type: 'seo'}),
   ],
   preview: {
     select: {
