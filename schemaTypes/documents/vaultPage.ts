@@ -29,6 +29,21 @@ export default defineType({
       validation: (Rule) => Rule.max(200),
     }),
     defineField({
+      name: 'removalContact',
+      title: 'Who to ask to remove a photo',
+      group: 'intro',
+      type: 'string',
+      description:
+        'A WhatsApp number or an email address. Visitors see it when they tap “Want this photo removed?”. If empty, that opens our Instagram.',
+      validation: (Rule) =>
+        Rule.custom((value: string | undefined) => {
+          const text = value?.trim()
+          if (!text || /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(text)) return true
+          const isPhone = /^[+\d\s()-]+$/.test(text) && text.replace(/\D/g, '').length >= 10
+          return isPhone || 'Type a phone number, such as 98765 43210, or an email address.'
+        }),
+    }),
+    defineField({
       name: 'emptyHeading',
       title: 'Heading',
       group: 'empty',

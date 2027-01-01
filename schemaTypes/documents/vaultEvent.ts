@@ -91,6 +91,20 @@ export default defineType({
             : true,
         ).warning(),
     }),
+    defineField({
+      name: 'hiddenPhotos',
+      title: 'Hidden photos',
+      type: 'array',
+      of: [{ type: 'string' }],
+      description:
+        'To take a photo off this event’s full gallery, open it on the website, tap Share, and paste its link here. It disappears with the next update of the site, within the hour (8am to midnight).',
+      validation: (Rule) =>
+        Rule.custom((links: string[] | undefined) =>
+          (links ?? []).every((link) => /p-[0-9a-f]{10}(?![0-9a-f])/.test(link ?? ''))
+            ? true
+            : 'Paste the whole link of one photo. It ends in something like #p-3fa91c02de.',
+        ),
+    }),
   ],
   orderings: [
     {
